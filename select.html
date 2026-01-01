@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Select Quiz</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<h2>Select Quiz Topic</h2>
+
+<form action="/quiz" method="post">
+    <button name="topic" value="python">Python Quiz</button>
+    <button name="topic" value="java">Java Quiz</button>
+</form>
+
+</body>
+</html>

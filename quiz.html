@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ topic|capitalize }} Quiz</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="{{ url_for('static', filename='timer.js') }}" defer></script>
+</head>
+
+<body>
+
+<h2>{{ topic|capitalize }} Quiz</h2>
+<h3 id="timer">Time Left: 120 seconds</h3>
+
+<form method="post" action="/result" id="quizForm">
+
+    <input type="hidden" name="topic" value="{{ topic }}">
+
+    {% for q in questions %}
+        {% set q_index = loop.index0 %}
+
+        <div class="question">
+            <p><b>{{ loop.index }}. {{ q.question }}</b></p>
+
+            {% for option in q.options %}
+                <label>
+                    <input
+                        type="radio"
+                        name="q{{ q_index }}"
+                        value="{{ option }}"
+                        required
+                    >
+                    {{ option }}
+                </label><br>
+            {% endfor %}
+        </div>
+
+    {% endfor %}
+
+    <button type="submit">Submit</button>
+</form>
+
+</body>
+</html>
